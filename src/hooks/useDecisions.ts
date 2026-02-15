@@ -3,6 +3,7 @@ import {
   fetchDecisions,
   createDecision,
   updateDecisionResult,
+  deleteDecision,
 } from "../services/decisionService";
 import { supabase } from "../lib/supabase";
 import { Decision } from "../types/decision";
@@ -21,6 +22,13 @@ export const useDecisions = () => {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["decisions"] }),
   });
 
+  const deleteMutation = useMutation({
+    mutationFn: deleteDecision,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["decisions"] });
+    },
+  });
+  
   const updateMutation = useMutation({
     mutationFn: (
       {
@@ -40,6 +48,7 @@ export const useDecisions = () => {
   return {
     ...decisionsQuery,
     createDecision: createMutation.mutate,
+    deleteDecision: deleteMutation.mutate,
     updateDecision: updateMutation.mutate,
   };
 };

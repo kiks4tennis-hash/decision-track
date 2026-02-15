@@ -11,9 +11,13 @@ export const fetchDecisions = async (): Promise<Decision[]> => {
   return data as Decision[];
 };
 
-
 export const createDecision = async (decision: Partial<Decision>) => {
   const { error } = await supabase.from("decisions").insert([decision]);
+  if (error) throw error;
+};
+
+export const deleteDecision = async (id: string) => {
+  const { error } = await supabase.from("decisions").delete().eq("id", id);
   if (error) throw error;
 };
 
@@ -25,20 +29,22 @@ export const updateDecisionResult = async (
     result?: string;
   }
 ) => {
-  console.log("update id:", id)
-  console.log("update title:", updates.title)
-  console.log("update result:", updates.result)
-  console.log("update confidence:", updates.confidence)
 
   const res = await supabase
     .from("decisions")
     .update({ ...updates})
     .eq("id", id)
     .select();
-  
-    // console.log("updated rows:", res.data);
-    // console.log("error:", res.error);
-    // console.log("update payload:", res);
-  
-  if (res.error) throw res.error;
+
+    if (res.error) throw res.error;
 };
+
+
+  // console.log("update id:", id)
+  // console.log("update title:", updates.title)
+  // console.log("update result:", updates.result)
+  // console.log("update confidence:", updates.confidence)
+
+  // console.log("updated rows:", res.data);
+  // console.log("error:", res.error);
+  // console.log("update payload:", res);

@@ -9,6 +9,8 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import Slider from "@react-native-community/slider";
 import { useDecisions } from "../hooks/useDecisions";
+import { Alert } from "react-native";
+import { deleteDecision } from "@/services/decisionService";
 
 export default function EditDecisionScreen({ route, navigation }: any) {
   const { decision } = route.params;
@@ -28,6 +30,24 @@ export default function EditDecisionScreen({ route, navigation }: any) {
     });
     
     navigation.goBack();
+  };
+
+  const handleDelete = () => {
+    Alert.alert(
+      "Delete Decision",
+      "Are you sure you want to delete this decision?",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Delete",
+          style: "destructive",
+          onPress: async () => {
+            await deleteDecision(decision.id);
+            navigation.navigate("Dashboard");
+          },
+        },
+      ]
+    );
   };
 
   return (
@@ -75,6 +95,11 @@ export default function EditDecisionScreen({ route, navigation }: any) {
       <TouchableOpacity style={styles.button} onPress={handleUpdate}>
         <Text style={{ color: "white" }}>Update</Text>
       </TouchableOpacity>
+
+      <TouchableOpacity style={styles.deleteButton} onPress={handleDelete}>
+        <Text style={styles.deleteText}>Delete</Text>
+      </TouchableOpacity>
+
     </SafeAreaView>
   );
 }
@@ -124,5 +149,16 @@ const styles = StyleSheet.create({
     padding: 15,
     borderRadius: 10,
     alignItems: "center",
+  },
+  deleteButton: {
+    marginTop: 10,
+    padding: 8,
+    backgroundColor: "#FF4D4F",
+    borderRadius: 6,
+    alignItems: "center",
+  },
+  deleteText: {
+    color: "white",
+    fontWeight: "bold",
   },
 });

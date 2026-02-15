@@ -13,12 +13,15 @@ import { COLORS } from "../constants/theme";
 import { useDecisions } from "../hooks/useDecisions";
 import { calculateAccuracy, calculateOverconfidence } from "../utils/analytics";
 import DecisionCard from "../components/DecisionCard";
+import { calculateSuccessRateByWeekday } from "../utils/analytics";
 
 export default function DashboardScreen({ navigation }: any) {
   const { data = [] } = useDecisions();
 
   const accuracy = calculateAccuracy(data);
   const overconfidence = calculateOverconfidence(data);
+  const successRates = calculateSuccessRateByWeekday(data);
+
   return (
     <SafeAreaView style={styles.safe}>
       <View style={styles.container}>
@@ -32,7 +35,7 @@ export default function DashboardScreen({ navigation }: any) {
         </View>
 
         {/* Graph */}
-        <Text style={styles.sectionTitle}>当たる曜日</Text>
+        {/* <Text style={styles.sectionTitle}>当たる曜日</Text>
         <View style={styles.chartContainer}>
           {["月", "火", "水", "木", "金", "土", "日"].map((day, i) => (
             <View key={i} style={styles.barWrapper}>
@@ -45,6 +48,30 @@ export default function DashboardScreen({ navigation }: any) {
               <Text style={styles.dayText}>{day}</Text>
             </View>
           ))}
+        </View> */}
+
+        <Text style={styles.sectionTitle}>当たる曜日</Text>
+        <View style={styles.chartContainer}>
+          {["日", "月", "火", "水", "木", "金", "土"].map(
+            (day, i) => {
+              const height = successRates[i] * 1.2; 
+              // 100% → 120px にスケール
+
+              return (
+                <View key={i} style={styles.barWrapper}>
+                  <View style={styles.barBackground}>
+                    <View
+                      style={[
+                        styles.bar,
+                        { height },
+                      ]}
+                    />
+                  </View>
+                  <Text style={styles.dayText}>{day}</Text>
+                </View>
+              );
+            }
+          )}
         </View>
 
         {/* Card Lists */}
@@ -100,15 +127,32 @@ const styles = StyleSheet.create({
   chartContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: 20,
+    alignItems: "flex-end", // ← 下を基準にする
+    height: 140,
+    marginTop: 10,
+    marginBottom: 15,
+    borderBottomWidth: 1,   // ← 0%基準線
+    borderColor: "#ccc",
+    paddingBottom: 4,
   },
-  barWrapper: { alignItems: "center" },
+  barWrapper: {
+    alignItems: "center",
+    flex: 1,
+  },
+  barBackground: {
+    width: 16,
+    height: 120,
+    justifyContent: "flex-end",
+  },
   bar: {
     width: 16,
-    backgroundColor: COLORS.primary,
+    backgroundColor: "#2F6BFF",
     borderRadius: 4,
   },
-  dayText: { marginTop: 4, fontSize: 12 },
+  dayText: {
+    marginTop: 6,
+    fontSize: 12,
+  },
   bottomButton: {
     position: "absolute",
     bottom: 20,

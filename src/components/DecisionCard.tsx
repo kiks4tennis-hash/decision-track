@@ -44,7 +44,7 @@ export default function DecisionCard({ decision }: { decision: Decision }) {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: COLORS.card,
-    padding: 16,
+    padding: 8,
     borderRadius: 12,
     marginBottom: 12,
   },
