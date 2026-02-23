@@ -21,7 +21,8 @@ export default {
         backgroundColor: "#ffffff"
       },
       edgeToEdgeEnabled: true,
-      predictiveBackGestureEnabled: false
+      predictiveBackGestureEnabled: false,
+      package: "com.kazus.decisiontrack"
     },
     web: {
       favicon: "./assets/favicon.png"
